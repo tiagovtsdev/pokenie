@@ -6,7 +6,7 @@ import { atualizarBotaoFavorito } from "../components/favoritado.js";
 import { mostrarLoader, esconderLoader, mostrarErro, esconderErro } from "../components/interface.js";
 import { criarElemento, formatarNome, formatarNomePokemon, formatarId } from "../utils/formatacao.js";
 import { imagemDoPokemon, usarImagemReserva } from "../utils/imagens.js";
-import { obterId, textoEmIngles, lerGenero, somarStats, descreverEvolucao, calcularFraquezas } from "../utils/pokeapi.js";
+import { obterId, textoEmIngles, lerGenero, somarStats, descreverEvolucao, calcularFraquezas } from "../data/pokeapi.js";
 import { filtrarPokemons, piscarErro } from "../utils/pesquisa.js";
 
 // Ordem dos stats e a sigla de cada um

@@ -1,14 +1,14 @@
-// Funções de apoio para ler as respostas da PokéAPI;
-// OBS --> elas NÃO mudam o JSON da API: só leem os dados dele e calculam o que a tela precisa.
+// Funções de apoio para ler as respostas da PokéAPI.
+// Elas NÃO mudam o JSON da API: só leem os dados dele e calculam o que a tela precisa.
 
-import { formatarNome } from "../utils/formatacao.js";
+import { formatarNome } from "./formatacao.js";
 
 // "https://pokeapi.co/api/v2/pokemon/448/" -> 448
 export function extrairId(url) {
     return Number(url.split("/").filter(Boolean).pop());
 }
 
-// na lista da API, cada item tem só "name" e "url"; Já o pokémon completo tem "id".
+// Na lista da API, cada item tem só "name" e "url". Já o Pokémon completo tem "id".
 export function obterId(item) {
     return item.id !== undefined ? item.id : extrairId(item.url);
 }
@@ -22,7 +22,7 @@ export function textoEmIngles(lista, campo) {
     return encontrados.length > 0 ? encontrados[encontrados.length - 1][campo] : "";
 }
 
-// gender_rate da espécie = quantas "oitavas" são fêmea (0 a 8). -1 = sem gênero
+// gender_rate da espécie = quantas "oitavas" são fêmea (0 a 8). -1 = sem gênero.
 export function lerGenero(taxa) {
     if (taxa === -1) {
         return { male_percentage: 0, female_percentage: 0, genderless: true };
@@ -33,15 +33,15 @@ export function lerGenero(taxa) {
     return { male_percentage: 100 - femea, female_percentage: femea, genderless: false };
 }
 
-// soma os stats base do pokémon (o "TOT")
+// Soma os stats base do Pokémon (o "TOT")
 export function somarStats(stats) {
     return stats.reduce(function (soma, item) {
         return soma + item.base_stat;
     }, 0);
 }
 
-// texto curto dizendo como evoluiu, lido de evolution_details.
-// Exemplo: "Level 16", "Water Stone", "High Friendship, Daytime"
+// Texto curto dizendo como evoluiu, lido de evolution_details.
+// Ex.: "Level 16", "Water Stone", "High Friendship, Daytime"
 export function descreverEvolucao(detalhes) {
     const d = detalhes && detalhes[0];
 
@@ -68,7 +68,7 @@ export function descreverEvolucao(detalhes) {
     return partes.join(", ");
 }
 
-// caminho dentro da árvore de evolução: da primeira forma até o pokémon procurado
+// Caminho dentro da árvore de evolução: da primeira forma até o Pokémon procurado
 function caminhoAte(no, nome) {
     if (no.species.name === nome) {
         return [no];
@@ -86,18 +86,18 @@ function caminhoAte(no, nome) {
 }
 
 // Escolhe quais etapas da evolução aparecem na tela:
-// primeira forma ... pokémon atual ... próximas formas
+// primeira forma ... Pokémon atual ... próximas formas
 export function escolherEtapas(cadeia, nomeAtual) {
     const caminho = caminhoAte(cadeia.chain, nomeAtual) || [cadeia.chain];
     let ultimo = caminho[caminho.length - 1];
 
-    // segue evoluindo enquanto houver um único caminho
+    // Segue evoluindo enquanto houver um único caminho
     while (ultimo.evolves_to.length === 1) {
         ultimo = ultimo.evolves_to[0];
         caminho.push(ultimo);
     }
 
-    // se a evolução se divide (Eevee, Poliwhirl...), mostra todas as opções
+    // Se a evolução se divide (Eevee, Poliwhirl...), mostra todas as opções
     ultimo.evolves_to.forEach(function (filho) {
         if (ultimo.evolves_to.length > 1) {
             caminho.push(filho);
@@ -107,8 +107,8 @@ export function escolherEtapas(cadeia, nomeAtual) {
     return caminho;
 }
 
-// Fraqueza = tipo que causa mais dano que o normal (multiplicador maior que 1);
-// Com dois tipos, os multiplicadores se multiplicam. Lê damage_relations de cada tipo
+// Fraqueza = tipo que causa mais dano que o normal (multiplicador maior que 1).
+// Com dois tipos, os multiplicadores se multiplicam. Lê damage_relations de cada tipo.
 export function calcularFraquezas(tiposDaApi) {
     const multiplicadores = {};
 

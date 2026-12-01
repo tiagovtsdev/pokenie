@@ -1,6 +1,6 @@
 // funções de apoio para as imagens dos pokémon;
 // Mostrada quando uma imagem falha ao carregar
-const IMAGEM_RESERVA = "../assets/assets3.png";
+const IMAGEM_RESERVA = "../assets/logoPokénie.png";
 
 export function urlImagemPorId(id) {
     return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
