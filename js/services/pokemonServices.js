@@ -1,6 +1,6 @@
 import { get } from "./http.js";
 import { listarFavoritos } from "./favoritosApi.js";
-import { extrairId, obterId, escolherEtapas } from "../data/pokeapi.js";
+import { extrairId, obterId, escolherEtapas } from "../utils/pokeapi.js";
 
 const URL_BASE = "https://pokeapi.co/api/v2";
 const TOTAL_POKEMONS = 1025;

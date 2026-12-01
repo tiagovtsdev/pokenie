@@ -1,4 +1,4 @@
-import { obterId } from "../data/pokeapi.js";
+import { obterId } from "./pokeapi.js";
 
 // "gen" acha nomes que contêm o texto. "448", "0448" e "#448" acham o ID
 export function filtrarPokemons(lista, textoDigitado) {
